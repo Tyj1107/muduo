@@ -9,8 +9,8 @@
 #include "muduo/base/Condition.h"
 #include "muduo/base/Mutex.h"
 
-#include <boost/circular_buffer.hpp>
 #include <assert.h>
+#include <deque>
 
 namespace muduo
 {
@@ -23,18 +23,18 @@ class BoundedBlockingQueue : noncopyable
     : mutex_(),
       notEmpty_(mutex_),
       notFull_(mutex_),
-      queue_(maxSize)
+      maxSize_(maxSize)
   {
   }
 
   void put(const T& x)
   {
     MutexLockGuard lock(mutex_);
-    while (queue_.full())
+    while (queue_.size() >= static_cast<size_t>(maxSize_))
     {
       notFull_.wait();
     }
-    assert(!queue_.full());
+    assert(queue_.size() < static_cast<size_t>(maxSize_));
     queue_.push_back(x);
     notEmpty_.notify();
   }
@@ -42,11 +42,11 @@ class BoundedBlockingQueue : noncopyable
   void put(T&& x)
   {
     MutexLockGuard lock(mutex_);
-    while (queue_.full())
+    while (queue_.size() >= static_cast<size_t>(maxSize_))
     {
       notFull_.wait();
     }
-    assert(!queue_.full());
+    assert(queue_.size() < static_cast<size_t>(maxSize_));
     queue_.push_back(std::move(x));
     notEmpty_.notify();
   }
@@ -74,7 +74,7 @@ class BoundedBlockingQueue : noncopyable
   bool full() const
   {
     MutexLockGuard lock(mutex_);
-    return queue_.full();
+    return queue_.size() >= static_cast<size_t>(maxSize_);
   }
 
   size_t size() const
@@ -86,14 +86,15 @@ class BoundedBlockingQueue : noncopyable
   size_t capacity() const
   {
     MutexLockGuard lock(mutex_);
-    return queue_.capacity();
+    return maxSize_;
   }
 
  private:
   mutable MutexLock          mutex_;
   Condition                  notEmpty_ GUARDED_BY(mutex_);
   Condition                  notFull_ GUARDED_BY(mutex_);
-  boost::circular_buffer<T>  queue_ GUARDED_BY(mutex_);
+  std::deque<T>              queue_ GUARDED_BY(mutex_);
+  const int                  maxSize_;
 };
 
 }  // namespace muduo

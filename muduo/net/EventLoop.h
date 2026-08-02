@@ -15,8 +15,7 @@
 #include <functional>
 #include <vector>
 
-#include <boost/any.hpp>
-
+#include "muduo/base/Any.h"
 #include "muduo/base/Mutex.h"
 #include "muduo/base/CurrentThread.h"
 #include "muduo/base/Timestamp.h"
@@ -117,13 +116,13 @@ class EventLoop : noncopyable
   // bool callingPendingFunctors() const { return callingPendingFunctors_; }
   bool eventHandling() const { return eventHandling_; }
 
-  void setContext(const boost::any& context)
+  void setContext(const muduo::Any& context)
   { context_ = context; }
 
-  const boost::any& getContext() const
+  const muduo::Any& getContext() const
   { return context_; }
 
-  boost::any* getMutableContext()
+  muduo::Any* getMutableContext()
   { return &context_; }
 
   static EventLoop* getEventLoopOfCurrentThread();
@@ -150,7 +149,7 @@ class EventLoop : noncopyable
   // unlike in TimerQueue, which is an internal class,
   // we don't expose Channel to client.
   std::unique_ptr<Channel> wakeupChannel_;
-  boost::any context_;
+  muduo::Any context_;
 
   // scratch variables
   ChannelList activeChannels_;

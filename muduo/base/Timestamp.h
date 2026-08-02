@@ -6,10 +6,9 @@
 #ifndef MUDUO_BASE_TIMESTAMP_H
 #define MUDUO_BASE_TIMESTAMP_H
 
-#include "muduo/base/copyable.h"
 #include "muduo/base/Types.h"
 
-#include <boost/operators.hpp>
+#include <algorithm>
 
 namespace muduo
 {
@@ -20,9 +19,7 @@ namespace muduo
 /// This class is immutable.
 /// It's recommended to pass it by value, since it's passed in register on x64.
 ///
-class Timestamp : public muduo::copyable,
-                  public boost::equality_comparable<Timestamp>,
-                  public boost::less_than_comparable<Timestamp>
+class Timestamp
 {
  public:
   ///
@@ -48,6 +45,11 @@ class Timestamp : public muduo::copyable,
   }
 
   // default copy/assignment/dtor are Okay
+  Timestamp(const Timestamp&) = default;
+  Timestamp& operator=(const Timestamp&) = default;
+  Timestamp(Timestamp&&) = default;
+  Timestamp& operator=(Timestamp&&) = default;
+  ~Timestamp() = default;
 
   string toString() const;
   string toFormattedString(bool showMicroseconds = true) const;

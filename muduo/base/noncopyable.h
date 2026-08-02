@@ -8,11 +8,15 @@ class noncopyable
 {
  public:
   noncopyable(const noncopyable&) = delete;
-  void operator=(const noncopyable&) = delete;
+  noncopyable& operator=(const noncopyable&) = delete;
 
  protected:
   noncopyable() = default;
   ~noncopyable() = default;
+  
+  // Allow move operations if needed
+  noncopyable(noncopyable&&) = default;
+  noncopyable& operator=(noncopyable&&) = default;
 };
 
 }  // namespace muduo

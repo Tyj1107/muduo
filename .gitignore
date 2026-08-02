@@ -1,3 +1,197 @@
+```
+# Build artifacts
+build/
+dist/
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.egg-info/
+
+# IDE files
+.vscode/
+.idea/
 *.swp
-bazel-*
+*.swo
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+*.env.*
+
+# Coverage
+.coverage
+coverage/
+htmlcov/
+
+# Temporary files
+*.tmp
+*.temp
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Compiled files
+*.pyc
+*.class
+*.o
+*.obj
+*.out
+*.dll
+*.so
+*.a
+*.exe
+
+# Package managers
+.npm/
+.yarn/
+.pnpm/
+.bazel/
+
+# Testing
+.pytest_cache/
+.mypy_cache/
+.tox/
+
+# Java/Maven
+target/
+.gradle/
+*.jar
+*.war
+*.class
+
+# C/C++
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+*.exe
+*.out
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.eggs/
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.tox/
+nox/
+.cover/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp
+.pnp.js
+.cache/
+.parcel-cache
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+env.bak/
+.ENV/
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.manifest
+Makefile
+ninja_log.txt
 compile_commands.json
+*.cmake
+
+# Generated files
+.autotools/
+.libs/
+.deps/
+.libs/
+*.la
+*.lo
+
+# Rust
+target/
+Cargo.lock
+
+# Go
+*.o
+*.a
+*.so
+*.exe
+*.test
+*.prof
+vendor/
+
+# Ruby
+*.gem
+*.rbc
+.bundle/
+.config/byebug_history
+coverage/
+InstalledFiles
+pkg/
+spec/reports/
+spec/examples.txt
+test/tmp/
+test/version_tmp/
+tmp/
+
+# PHP
+vendor/
+composer.lock
+.php_cs.cache
+
+# C#
+bin/
+obj/
+*.sln
+*.csproj.user
+*.pidb
+*.userprefs
+*.lock.json
+
+# .NET
+bin/
+obj/
+out/
+*.sln
+*.csproj
+*.user
+*.userosscache
+*.suo
+*.userprefs
+*.pidb
+*.svclog
+*.userooscache
+*.dotCover
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+_UpgradeReport_Files/
+```

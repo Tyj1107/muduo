@@ -6,7 +6,6 @@
 #ifndef MUDUO_BASE_DATE_H
 #define MUDUO_BASE_DATE_H
 
-#include "muduo/base/copyable.h"
 #include "muduo/base/Types.h"
 
 struct tm;
@@ -20,9 +19,7 @@ namespace muduo
 /// This class is immutable.
 /// It's recommended to pass it by value, since it's passed in register on x64.
 ///
-class Date : public muduo::copyable
-          // public boost::less_than_comparable<Date>,
-          // public boost::equality_comparable<Date>
+class Date
 {
  public:
 
@@ -62,6 +59,11 @@ class Date : public muduo::copyable
   explicit Date(const struct tm&);
 
   // default copy/assignment/dtor are Okay
+  Date(const Date&) = default;
+  Date& operator=(const Date&) = default;
+  Date(Date&&) = default;
+  Date& operator=(Date&&) = default;
+  ~Date() = default;
 
   void swap(Date& that)
   {

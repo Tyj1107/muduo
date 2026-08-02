@@ -6,7 +6,6 @@
 #ifndef MUDUO_BASE_TIMEZONE_H
 #define MUDUO_BASE_TIMEZONE_H
 
-#include "muduo/base/copyable.h"
 #include "muduo/base/Types.h"
 #include <memory>
 #include <time.h>
@@ -37,7 +36,7 @@ struct DateTime
 };
 
 // TimeZone for 1970~2100
-class TimeZone : public muduo::copyable
+class TimeZone
 {
  public:
   TimeZone() = default;  // an invalid timezone
@@ -48,6 +47,11 @@ class TimeZone : public muduo::copyable
   static TimeZone loadZoneFile(const char* zonefile);
 
   // default copy ctor/assignment/dtor are Okay.
+  TimeZone(const TimeZone&) = default;
+  TimeZone& operator=(const TimeZone&) = default;
+  TimeZone(TimeZone&&) = default;
+  TimeZone& operator=(TimeZone&&) = default;
+  ~TimeZone() = default;
 
   bool valid() const
   {
